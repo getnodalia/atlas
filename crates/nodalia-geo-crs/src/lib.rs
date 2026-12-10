@@ -23,6 +23,7 @@
 mod ecef;
 mod ellipsoid;
 mod error;
+pub mod geodesic;
 mod mercator;
 mod tm;
 

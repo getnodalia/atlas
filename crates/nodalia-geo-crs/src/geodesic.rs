@@ -220,7 +220,7 @@ mod tests {
             r.distance
         );
         let q = inverse(&w, 0.0, 0.0, 0.0, 1f64.to_radians()).unwrap();
-        assert!((q.distance - 111_319.4908).abs() < 1e-3, "{}", q.distance); // a·π/180
+        assert!((q.distance - 111_319.490_8).abs() < 1e-3, "{}", q.distance); // a·π/180
     }
 
     #[test]
@@ -237,7 +237,7 @@ mod tests {
                 &w,
                 f64::to_radians(la),
                 f64::to_radians(lo),
-                (az as f64).to_radians(),
+                f64::to_radians(az),
                 s,
             )
             .unwrap();

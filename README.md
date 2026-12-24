@@ -10,7 +10,8 @@ Nothing in this repository is described as working unless a test or a recorded c
 ## What runs today
 
 `crates/nodalia-geo-crs`: ellipsoids (WGS 84, GRS 80, International 1924), geodetic ↔ ECEF,
-Transverse Mercator and UTM by the sixth-order Krüger series, and Web Mercator (EPSG:3857). Inputs
+Transverse Mercator and UTM by the sixth-order Krüger series, Web Mercator (EPSG:3857), and
+geodesic distance and azimuths (Vincenty direct and inverse; near-antipodal pairs return an error). Inputs
 are hostile: non-finite numbers, poles, out-of-domain longitudes and absurd projected coordinates
 return an error that names the numbers.
 
@@ -21,8 +22,10 @@ Evidence (2026-12-10):
   domain edge, hostile-input refusals.
 - Comparison with PROJ 9.8.1 through `tools/oracle-proj.py` on a fixed grid of 336 UTM points,
   336 Web Mercator points and 1008 ECEF points: worst difference 6.1 nm (UTM), 5.6 nm (Web
-  Mercator), 0.9 nm (ECEF). PROJ is a test oracle only; nothing links or ships it.
-- **Not** tested: datum shifts (none implemented), the EPSG registry (none), accuracy beyond the
+  Mercator), 0.9 nm (ECEF). Geodesics against PROJ's Karney implementation on 1 134 point pairs:
+  worst 0.07 mm, 0 pairs refused; the Geoscience Australia Flinders Peak–Buninyong line agrees to
+  1 mm. PROJ is a test oracle only; nothing links or ships it.
+- **Not** tested: near-antipodal geodesics (refused, not solved), datum shifts (none implemented), the EPSG registry (none), accuracy beyond the
   grid, the Norway/Svalbard UTM exceptions (not applied; the function says so).
 
 ```bash

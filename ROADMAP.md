@@ -12,7 +12,7 @@ The dossier with scope, architecture and acceptance tests is
 | GeoJSON, GeoPackage, Shapefile, GeoTIFF, GPX | planned | `atlas-formats`; first against real files from `nodalia-corpus` |
 | Map rendering | planned | `atlas-render` |
 | CLI `atlas` and the egui app | planned | after `atlas-core` and `atlas-formats` |
-| Geodesics on the ellipsoid (Karney) | planned | needed for area and length acceptance tests |
+| Geodesic distance and azimuths (Vincenty, in `nodalia-geo-crs`) | experimental | Karney series for near-antipodal pairs, geodesic area for the acceptance tests |
 
 Intensity is low on purpose: the directive allots about 5 % of effort to new apps. No release until
 the first milestone in the dossier passes its acceptance list.
